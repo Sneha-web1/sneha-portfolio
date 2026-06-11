@@ -31,7 +31,10 @@ export default function Navbar() {
     { label: "Contact", href: "#contact" },
   ];
 
-  const handleSmoothScroll = (e, href) => {
+  const handleSmoothScroll = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     e.preventDefault();
     const element = document.querySelector(href);
     if (element) {
@@ -83,7 +86,10 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <div style={{ display: "flex", gap: 32, alignItems: "center" }} className="desk-nav">
+          <div
+            style={{ display: "flex", gap: 32, alignItems: "center" }}
+            className="desk-nav"
+          >
             {links.map((link) => (
               <a
                 key={link.label}
@@ -120,11 +126,25 @@ export default function Navbar() {
             aria-label="Toggle menu"
           >
             {menuOpen ? (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
             ) : (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
